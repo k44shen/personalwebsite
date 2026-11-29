@@ -42,3 +42,8 @@ Built-in ImageGen mode; background-extraction edit. Prompt: isolate the complete
 ## Visionary supplied composite — October 28, 2026
 
 User-selected image `codex-clipboard-95231db3-5e83-4370-8a04-a207eb0a36af.png` copied unchanged to `public/assets/projects/visionary-demo-cutout.png`. Used for Projector-Guided Assembly cards and detail page. Depicts the assembly beside a marker board and projected-highlight illustration. Supersedes the earlier cropped hardware cutout; original retained.
+
+## Pioneer photo update — November 28, 2026
+- Source: Wilson Cheng’s public LinkedIn team update, https://www.linkedin.com/feed/update/urn:li:activity:7532578234870337536/
+- `pioneer-assembled-nov2026.jpg`: high-resolution workshop photograph of the assembled humanoid.
+- `pioneer-team-nov2026.jpg`: team photograph with Pioneer. Photos downloaded unchanged; credited on the project page. Team images do not imply ownership of the complete robot.
