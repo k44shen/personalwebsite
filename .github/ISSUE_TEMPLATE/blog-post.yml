@@ -1,0 +1,19 @@
+name: Write a blog post
+description: Write, attach photos, preview, and publish to kevinshen.work/blog.
+labels: [blog-post]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Write a post
+        Use the issue title as your post title. Write below and drag in photos or videos. Use Preview to check it, then Submit new issue to publish.
+
+        Only posts authored by the repository owner appear on the blog. Edit this issue to update your post; close it to unpublish, reopen to republish. Publishing takes about a minute. This repository is public, so submitted text and attachments are public too.
+  - type: textarea
+    id: post
+    attributes:
+      label: Post
+      description: Write normally. Blank lines separate paragraphs. Drag and drop photos or videos into this box.
+      placeholder: What have you been up to?
+    validations:
+      required: true

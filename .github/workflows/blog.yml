@@ -1,0 +1,44 @@
+name: Publish blog
+on:
+  issues:
+    types: [opened, edited, closed, reopened, labeled, unlabeled, deleted]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: blog-publishing
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.actor == github.repository_owner && (github.event_name == 'workflow_dispatch' || (github.event.issue.user.login == github.repository_owner && (contains(github.event.issue.labels.*.name, 'blog-post') || github.event.label.name == 'blog-post')))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Sync owner posts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/sync-blog.mjs
+      - name: Save published posts
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/data/blogPosts.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update blog posts'
+            git push origin HEAD:main
+          fi
+  deploy:
+    needs: sync
+    uses: ./.github/workflows/deploy.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

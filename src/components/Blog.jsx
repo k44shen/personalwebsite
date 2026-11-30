@@ -1,0 +1,43 @@
+import React from 'react';
+import Markdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+import publishedPosts from '../data/blogPosts.json';
+import { buildUpdates } from '../data/buildUpdates.mjs';
+
+const repository = 'https://github.com/k44shen/personalwebsite';
+const editor = `${repository}/issues/new?template=blog-post.yml`;
+export const blogPosts = [
+  ...publishedPosts,
+  ...buildUpdates.map(update => ({ ...update, body: [update.summary, ...update.paragraphs].join('\n\n'), legacy: true })),
+].sort((a, b) => b.date.localeCompare(a.date));
+
+function Post({ post, asset, link, standalone }) {
+  const date = new Date(post.date.length === 10 ? `${post.date}T12:00:00` : post.date);
+  return <article className="blog-post" id={post.slug}>
+    <header className="post-author"><span className="post-avatar" aria-hidden="true">k</span><div><strong>Kevin Shen</strong><time dateTime={post.date}>{date.toLocaleDateString('en-CA', { month: 'long', day: 'numeric', year: 'numeric' })}</time></div><a className="post-permalink" href={link(`blog/${post.slug}/`)} aria-label={`Permalink to ${post.title}`}>#</a></header>
+    <h2>{standalone ? post.title : <a href={link(`blog/${post.slug}/`)}>{post.title}</a>}</h2>
+    <div className="post-body"><Markdown remarkPlugins={[remarkGfm]} components={{
+      p: ({ children }) => <div className="post-paragraph">{children}</div>,
+      img: ({ src, alt }) => <img src={src} alt={alt || 'Post photo'} loading="lazy" />,
+      a: ({ href, children }) => post.media?.[href]?.startsWith('video/') || /\.(mp4|webm|mov)(\?.*)?$/i.test(href || '')
+        ? <video controls playsInline preload="metadata" aria-label="Post video"><source src={href} />Your browser cannot play this video. <a href={href}>Open video</a></video>
+        : <a href={href} target="_blank" rel="noreferrer">{children}</a>,
+    }}>{post.body}</Markdown></div>
+    {post.video && <figure className="post-media"><video controls playsInline preload="metadata" poster={asset(`projects/${post.poster}`)} aria-label={post.title}><source src={asset(`videos/${post.video}`)} type="video/mp4" /></video><figcaption>{post.caption}</figcaption></figure>}
+    {post.projectSlug && <a className="post-project" href={link(`projects/${post.projectSlug}/`)}>{post.projectName}</a>}
+  </article>;
+}
+
+export default function Blog({ asset, link, slug }) {
+  const post = slug ? blogPosts.find(item => item.slug === slug) : null;
+  if (slug && !post) return <section className="blog"><h1 className="page-title">Post not found</h1><a href={link('blog/')}>Back to blog</a></section>;
+  return <section className="blog enter">
+    <div className="blog-heading"><div>{slug && <a className="back-link" href={link('blog/')}>Back to blog</a>}<h1 className="page-title">Blog</h1>{!slug && <p>Things I’m building, learning, and thinking about.</p>}</div></div>
+    <div className="blog-feed">{(post ? [post] : blogPosts).map(item => <Post key={item.slug} post={item} asset={asset} link={link} standalone={Boolean(post)} />)}</div>
+    <div className="blog-owner"><a href={link('blog/write/')}>Write a post</a></div>
+  </section>;
+}
+
+export function BlogEditor({ link }) {
+  return <section className="blog blog-editor enter"><a className="back-link" href={link('blog/')}>Back to blog</a><h1 className="page-title">Write a post</h1><p>Sign in to GitHub as <strong>k44shen</strong>, add a title, and write your post. Drag photos or videos into the text box and use Preview to check it.</p><a className="blog-publish-link" href={editor} target="_blank" rel="noreferrer">Open post editor</a><p>Click <strong>Submit new issue</strong> to publish. Your post will appear here after the site updates, usually in about a minute.</p><div className="blog-editor-notes"><h2>Your posts</h2><p>Edit a published issue to update the post. Close it to take it off the blog; reopen it to bring it back.</p><a href={`${repository}/issues?q=is%3Aissue+author%3Ak44shen+label%3Ablog-post`} target="_blank" rel="noreferrer">Manage posts</a><p>Only your account can publish. Submitted posts and attachments are public on GitHub. Keep unfinished drafts in your own notes until you’re ready.</p></div></section>;
+}

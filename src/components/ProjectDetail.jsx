@@ -41,7 +41,7 @@ export default function ProjectDetail({ project, asset, link }) {
         {updates.length > 0 && <section className="case-section case-anchor" id="progress">
           <h2>Progress</h2>
           {updates.map(update => <BuildUpdate key={update.slug} update={update} asset={asset} link={link} embedded />)}
-          <a className="case-return" href={link('build-log/')}>All build updates ↗</a>
+          <a className="case-return" href={link('blog/')}>More on the blog</a>
         </section>}
         <section className="case-section case-anchor" id="engineering-documents">
           <h2>Engineering documents</h2>

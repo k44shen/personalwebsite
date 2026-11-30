@@ -1,11 +1,16 @@
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
+import { buildUpdates } from '../src/data/buildUpdates.mjs';
+const posts = JSON.parse(await readFile('src/data/blogPosts.json', 'utf8'));
 import { projects } from '../src/data/site.mjs';
 
 const html = await readFile('dist/index.html', 'utf8');
 const pages = [
   { path: 'projects', title: 'Projects' },
   { path: 'experience', title: 'Experience' },
-  { path: 'build-log', title: 'Build log' },
+  { path: 'build-log', title: 'Blog' },
+  { path: 'blog', title: 'Blog' },
+  { path: 'blog/write', title: 'Write a post' },
+  ...[...posts, ...buildUpdates].map(post => ({ path: `blog/${post.slug}`, title: post.title })),
   ...projects.map(project => ({ path: `projects/${project.slug}`, title: project.name })),
 ];
 for (const page of pages) {
