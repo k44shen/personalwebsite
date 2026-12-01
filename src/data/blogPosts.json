@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "slug": "post-1",
+    "title": "Internship update",
+    "date": "2026-12-01T02:26:47Z",
+    "body": "Hello everyone! \n\nI've grinded this term and I'm incredibly excited to share that I'll be joining [Tesla](https://www.linkedin.com/company/tesla-motors/) as a Controls Engineering Intern in Fremont, CA this winter!\n\nI'm very grateful for all the challenges I've had to face and overcome to be a part of this team. A big thanks to my family and friends and everyone who supported me every step along this journey!\n\n<img width=\"1122\" height=\"1402\" alt=\"traded\" src=\"https://github.com/user-attachments/assets/16ba8ee4-97d8-4c0d-92ea-1b2ff5ee077c\" />",
+    "issueUrl": "https://github.com/k44shen/personalwebsite/issues/1",
+    "number": 1,
+    "media": {}
+  }
+]
