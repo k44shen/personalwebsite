@@ -1,6 +1,8 @@
 import React from 'react';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import rehypeRaw from 'rehype-raw';
+import rehypeSanitize from 'rehype-sanitize';
 import publishedPosts from '../data/blogPosts.json';
 import { buildUpdates } from '../data/buildUpdates.mjs';
 
@@ -16,7 +18,7 @@ function Post({ post, asset, link, standalone }) {
   return <article className="blog-post" id={post.slug}>
     <header className="post-author"><img className="post-avatar" src={asset('profile/kevin-linkedin.jpg')} alt="Kevin Shen" width="42" height="42" /><div><strong>Kevin Shen</strong><time dateTime={post.date}>{date.toLocaleDateString('en-CA', { month: 'long', day: 'numeric', year: 'numeric' })}</time></div><a className="post-permalink" href={link(`blog/${post.slug}/`)} aria-label={`Permalink to ${post.title}`}>#</a></header>
     <h2>{standalone ? post.title : <a href={link(`blog/${post.slug}/`)}>{post.title}</a>}</h2>
-    <div className="post-body"><Markdown remarkPlugins={[remarkGfm]} components={{
+    <div className="post-body"><Markdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw, rehypeSanitize]} components={{
       p: ({ children }) => <div className="post-paragraph">{children}</div>,
       img: ({ src, alt }) => <img src={src} alt={alt || 'Post photo'} loading="lazy" />,
       a: ({ href, children }) => post.media?.[href]?.startsWith('video/') || /\.(mp4|webm|mov)(\?.*)?$/i.test(href || '')

@@ -12,7 +12,7 @@ Edit the issue to update it. Close it or remove its `blog-post` label to unpubli
 
 Visitors can only read the website. The publishing workflow requires both the event actor and issue author to match the repository owner, and the synchronization script separately rejects all other authors. Public GitHub issues/comments do not become website comments or posts. No access token is embedded in the client.
 
-The sync stores published content in `src/data/blogPosts.json`, with stable issue-number permalinks. Posts use safe Markdown rendering with raw HTML disabled. GitHub attachment links identified as video are rendered as players; other links stay links. Existing local build updates remain available in project progress and are included in the blog. `/build-log/` remains a compatible feed entry point.
+The sync stores published content in `src/data/blogPosts.json`, with stable issue-number permalinks. Posts use Markdown plus GitHub attachment HTML, parsed and sanitized before rendering. Scripts, inline event handlers, and unsafe URL protocols are removed. GitHub attachment links identified as video are rendered as players; other links stay links. Existing local build updates remain available in project progress and are included in the blog. `/build-log/` remains a compatible feed entry point.
 
 ## Maintenance
 
