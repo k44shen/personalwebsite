@@ -5,6 +5,7 @@ import rehypeRaw from 'rehype-raw';
 import rehypeSanitize from 'rehype-sanitize';
 import publishedPosts from '../data/blogPosts.json';
 import { buildUpdates } from '../data/buildUpdates.mjs';
+import { firstPostImage, postExcerpt } from '../utils/blogPreview.mjs';
 
 const repository = 'https://github.com/k44shen/personalwebsite';
 const editor = `${repository}/issues/new?template=blog-post.yml`;
@@ -30,9 +31,15 @@ function Post({ post, asset, link, standalone }) {
   </article>;
 }
 
-function PostPreview({ post, link }) {
+function PostPreview({ post, asset, link }) {
+  const image = firstPostImage(post);
+  const date = new Date(post.date.length === 10 ? `${post.date}T12:00:00` : post.date);
   return <article className="blog-preview">
-    <h2><a href={link(`blog/${post.slug}/`)}>{post.title}</a></h2>
+    <div className="blog-preview-copy"><h2><a href={link(`blog/${post.slug}/`)}>{post.title}</a></h2>
+      <p className="blog-excerpt">{postExcerpt(post)}</p>
+      <p className="blog-byline"><time dateTime={post.date}>{date.toLocaleDateString('en-CA', { month: 'short', day: 'numeric', year: 'numeric' })}</time> · Kevin Shen</p>
+    </div>
+    {image && <a className="blog-thumbnail" href={link(`blog/${post.slug}/`)} aria-label={`Read ${post.title}`}><img src={image.asset ? asset(image.asset) : image.src} alt={image.alt} loading="lazy" /></a>}
   </article>;
 }
 
@@ -44,9 +51,11 @@ function BlogSubscribe() {
 export default function Blog({ asset, link, slug }) {
   const post = slug ? blogPosts.find(item => item.slug === slug) : null;
   if (slug && !post) return <section className="blog"><h1 className="page-title">Post not found</h1><a href={link('blog/')}>Back to blog</a></section>;
-  return <section className="blog enter">
-    <div className="blog-heading"><div>{slug && <a className="back-link" href={link('blog/')}>Back to blog</a>}<h1 className="page-title">Blog</h1>{!slug && <p>Things I’m building, learning, and thinking about.</p>}</div><BlogSubscribe /></div>
-    <div className="blog-feed">{post ? <Post post={post} asset={asset} link={link} standalone /> : blogPosts.map(item => <PostPreview key={item.slug} post={item} asset={asset} link={link} />)}</div>
+  return <section className={`blog enter${post ? '' : ' blog-index'}`}>
+    <div className="blog-heading"><div>{slug && <a className="back-link" href={link('blog/')}>Back to blog</a>}<h1 className="page-title">Blog</h1>{!slug && <p>Things I’m building, learning, and thinking about.</p>}</div>{post && <BlogSubscribe />}</div>
+    <div className="blog-index-layout"><div className="blog-feed">{post ? <Post post={post} asset={asset} link={link} standalone /> : blogPosts.map(item => <PostPreview key={item.slug} post={item} asset={asset} link={link} />)}</div>
+      {!post && <aside className="blog-sidebar"><img className="blog-sidebar-avatar" src={asset('profile/kevin-linkedin.jpg')} alt="Kevin Shen" width="64" height="64" /><h2>Kevin Shen</h2><p>Robotics, controls, and things I’m figuring out along the way.</p><BlogSubscribe /><a className="blog-sidebar-projects" href={link('projects/')}>Explore my projects</a></aside>}
+    </div>
   </section>;
 }
 
