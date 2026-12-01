@@ -23,3 +23,11 @@ Run `node --test scripts/sync-blog.test.mjs` and `npm run build`. The Publish bl
 The blog index shows post titles in separate rounded cards without preview images. Titles open the permanent full article page, where the complete text and media remain available.
 
 `/feed.xml` is generated during every build. The Subscribe control exposes the RSS URL and a copy button; readers add it to their feed reader. RSS discovery metadata appears on every page. This does not collect email addresses or send email notifications.
+
+## Email subscriptions
+
+Readers subscribe through the blog’s Subscribe menu and confirm their address by email. New posts send a short excerpt and article link from `blog@kevinshen.work`; each update includes an unsubscribe link. Existing posts and ordinary edits do not send notifications.
+
+The subscription Worker is hosted separately through Sites at https://kevinshen-blog-email.pickleisfunny.chatgpt.site. Its source checkout is `services/blog-email` (a separate Sites repository). The Resend API key is stored only in Sites runtime secrets and the GitHub Actions secret `BLOG_EMAIL_KEY`. The public site contains only the backend URL.
+
+The publishing workflow compares the previous post list with the newly synced list and notifies after deployment. Broadcast names and Resend idempotency keys prevent duplicate sends for a post. Confirmation links expire; opening a link shows a confirmation button, so mail scanners cannot subscribe people merely by following a URL.

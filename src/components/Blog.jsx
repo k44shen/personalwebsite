@@ -44,8 +44,32 @@ function PostPreview({ post, asset, link }) {
 }
 
 function BlogSubscribe() {
-  const [copied, setCopied] = React.useState(false);
-  return <details className="blog-subscribe"><summary>Subscribe</summary><div><p>Get new posts in your feed reader.</p><a href="https://kevinshen.work/feed.xml">RSS feed</a><button onClick={async () => { try { await navigator.clipboard.writeText('https://kevinshen.work/feed.xml'); setCopied(true); } catch { setCopied(false); } }}>{copied ? 'Copied' : 'Copy feed link'}</button></div></details>;
+  const [email, setEmail] = React.useState('');
+  const [state, setState] = React.useState('');
+  const [message, setMessage] = React.useState('');
+  async function subscribe(event) {
+    event.preventDefault(); setState('sending'); setMessage('');
+    try {
+      const response = await fetch('https://kevinshen-blog-email.pickleisfunny.chatgpt.site/subscribe', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, website: new FormData(event.currentTarget).get('website') }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || 'Please try again.');
+      setState('sent'); setMessage('Check your inbox to confirm your subscription.');
+    } catch (error) { setState('error'); setMessage(error.message || 'Please try again.'); }
+  }
+  return <details className="blog-subscribe"><summary>Subscribe</summary><div>
+    <p>New posts, straight to your inbox.</p>
+    <form onSubmit={subscribe}>
+      <label htmlFor="blog-email">Email address</label>
+      <input id="blog-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" value={email} onChange={event => setEmail(event.target.value)} required disabled={state === 'sending' || state === 'sent'} />
+      <div className="subscribe-honeypot" aria-hidden="true"><label>Website<input name="website" tabIndex="-1" autoComplete="off" /></label></div>
+      <button type="submit" disabled={state === 'sending' || state === 'sent'}>{state === 'sending' ? 'Subscribing…' : state === 'sent' ? 'Email sent' : 'Subscribe by email'}</button>
+      <p role="status" aria-live="polite">{message}</p>
+    </form>
+    <a href="https://kevinshen.work/feed.xml">Follow via RSS</a>
+  </div></details>;
 }
 
 export default function Blog({ asset, link, slug }) {

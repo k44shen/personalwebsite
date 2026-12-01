@@ -320,3 +320,7 @@ img.post-avatar { object-fit: cover; }
 .blog-sidebar-projects { display: block; border-top: 1px solid var(--border); padding-top: 22px; margin-top: 30px; color: var(--muted); font-size: 17px; }
 @media(max-width:800px) { .blog-index .blog-index-layout { grid-template-columns: 1fr; gap: 28px; } .blog-sidebar { position: static; border-top: 1px solid var(--border); padding-top: 26px; } }
 @media(max-width:480px) { .blog-preview { gap: 16px; padding: 24px 0; } .blog-preview h2 { font-size: 24px; } .blog-excerpt { font-size: 17px; } .blog-preview .blog-thumbnail { width: 96px; flex-basis: 96px; } .blog-preview .blog-thumbnail img { width: 96px; height: 96px; } }
+.blog-subscribe label { display: block; font-size: 16px; margin-bottom: 6px; }
+.blog-subscribe input[type="email"] { width: 100%; min-width: 0; padding: 10px; border: 1px solid var(--border); border-radius: 5px; background: var(--page); color: var(--text); font: inherit; font-size: 16px; box-sizing: border-box; }
+.blog-subscribe button:disabled { opacity: .65; cursor: default; }
+.subscribe-honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }

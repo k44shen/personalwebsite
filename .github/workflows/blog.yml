@@ -12,6 +12,8 @@ jobs:
   sync:
     if: github.actor == github.repository_owner && (github.event_name == 'workflow_dispatch' || (github.event.issue.user.login == github.repository_owner && (contains(github.event.issue.labels.*.name, 'blog-post') || github.event.label.name == 'blog-post')))
     runs-on: ubuntu-latest
+    outputs:
+      new_slugs: ${{ steps.posts.outputs.new_slugs }}
     permissions:
       contents: write
       issues: read
@@ -22,10 +24,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Save previous post list
+        run: cp src/data/blogPosts.json /tmp/blog-before.json
       - name: Sync owner posts
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/sync-blog.mjs
+      - name: Find newly published posts
+        id: posts
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const previous = new Set(JSON.parse(fs.readFileSync('/tmp/blog-before.json')).map(p => p.slug));
+          const added = JSON.parse(fs.readFileSync('src/data/blogPosts.json')).filter(p => !previous.has(p.slug)).map(p => p.slug);
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `new_slugs=${JSON.stringify(added)}\n`);
+          JS
       - name: Save published posts
         run: |
           git config user.name 'github-actions[bot]'
@@ -42,3 +55,19 @@ jobs:
       contents: read
       pages: write
       id-token: write
+  notify:
+    needs: [sync, deploy]
+    if: needs.sync.outputs.new_slugs != '[]' && needs.sync.outputs.new_slugs != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Email new posts to subscribers
+        env:
+          BLOG_EMAIL_KEY: ${{ secrets.BLOG_EMAIL_KEY }}
+          BLOG_NEW_SLUGS: ${{ needs.sync.outputs.new_slugs }}
+        run: node scripts/notify-blog.mjs
