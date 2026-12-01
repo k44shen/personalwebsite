@@ -5,6 +5,7 @@ import rehypeRaw from 'rehype-raw';
 import rehypeSanitize from 'rehype-sanitize';
 import publishedPosts from '../data/blogPosts.json';
 import { buildUpdates } from '../data/buildUpdates.mjs';
+import { firstPostImage } from '../utils/blogPreview.mjs';
 
 const repository = 'https://github.com/k44shen/personalwebsite';
 const editor = `${repository}/issues/new?template=blog-post.yml`;
@@ -30,12 +31,25 @@ function Post({ post, asset, link, standalone }) {
   </article>;
 }
 
+function PostPreview({ post, asset, link }) {
+  const image = firstPostImage(post);
+  return <article className="blog-preview">
+    <h2><a href={link(`blog/${post.slug}/`)}>{post.title}</a></h2>
+    {image && <a href={link(`blog/${post.slug}/`)} aria-label={`Read ${post.title}`}><img src={image.asset ? asset(image.asset) : image.src} alt={image.alt} loading="lazy" /></a>}
+  </article>;
+}
+
+function BlogSubscribe() {
+  const [copied, setCopied] = React.useState(false);
+  return <details className="blog-subscribe"><summary>Subscribe</summary><div><p>Get new posts in your feed reader.</p><a href="https://kevinshen.work/feed.xml">RSS feed</a><button onClick={async () => { try { await navigator.clipboard.writeText('https://kevinshen.work/feed.xml'); setCopied(true); } catch { setCopied(false); } }}>{copied ? 'Copied' : 'Copy feed link'}</button></div></details>;
+}
+
 export default function Blog({ asset, link, slug }) {
   const post = slug ? blogPosts.find(item => item.slug === slug) : null;
   if (slug && !post) return <section className="blog"><h1 className="page-title">Post not found</h1><a href={link('blog/')}>Back to blog</a></section>;
   return <section className="blog enter">
-    <div className="blog-heading"><div>{slug && <a className="back-link" href={link('blog/')}>Back to blog</a>}<h1 className="page-title">Blog</h1>{!slug && <p>Things I’m building, learning, and thinking about.</p>}</div></div>
-    <div className="blog-feed">{(post ? [post] : blogPosts).map(item => <Post key={item.slug} post={item} asset={asset} link={link} standalone={Boolean(post)} />)}</div>
+    <div className="blog-heading"><div>{slug && <a className="back-link" href={link('blog/')}>Back to blog</a>}<h1 className="page-title">Blog</h1>{!slug && <p>Things I’m building, learning, and thinking about.</p>}</div><BlogSubscribe /></div>
+    <div className="blog-feed">{post ? <Post post={post} asset={asset} link={link} standalone /> : blogPosts.map(item => <PostPreview key={item.slug} post={item} asset={asset} link={link} />)}</div>
   </section>;
 }
 

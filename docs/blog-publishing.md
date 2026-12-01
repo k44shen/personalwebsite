@@ -17,3 +17,9 @@ The sync stores published content in `src/data/blogPosts.json`, with stable issu
 ## Maintenance
 
 Run `node --test scripts/sync-blog.test.mjs` and `npm run build`. The Publish blog workflow also supports manual dispatch to reconcile the feed. It calls the Pages workflow explicitly because commits made with GITHUB_TOKEN do not trigger another push workflow. The deployment checks out current `main` to include the synchronized feed.
+
+## Reading and subscriptions
+
+The blog index shows only each post title and first image (or the video poster for the older turret update). Titles and images open the permanent full article page. Text-only posts remain title-only.
+
+`/feed.xml` is generated during every build. The Subscribe control exposes the RSS URL and a copy button; readers add it to their feed reader. RSS discovery metadata appears on every page. This does not collect email addresses or send email notifications.
