@@ -36,7 +36,6 @@ export default function Blog({ asset, link, slug }) {
   return <section className="blog enter">
     <div className="blog-heading"><div>{slug && <a className="back-link" href={link('blog/')}>Back to blog</a>}<h1 className="page-title">Blog</h1>{!slug && <p>Things I’m building, learning, and thinking about.</p>}</div></div>
     <div className="blog-feed">{(post ? [post] : blogPosts).map(item => <Post key={item.slug} post={item} asset={asset} link={link} standalone={Boolean(post)} />)}</div>
-    <div className="blog-owner"><a href={link('blog/write/')}>Write a post</a></div>
   </section>;
 }
 
