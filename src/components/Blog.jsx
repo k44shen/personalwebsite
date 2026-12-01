@@ -5,7 +5,6 @@ import rehypeRaw from 'rehype-raw';
 import rehypeSanitize from 'rehype-sanitize';
 import publishedPosts from '../data/blogPosts.json';
 import { buildUpdates } from '../data/buildUpdates.mjs';
-import { firstPostImage } from '../utils/blogPreview.mjs';
 
 const repository = 'https://github.com/k44shen/personalwebsite';
 const editor = `${repository}/issues/new?template=blog-post.yml`;
@@ -31,11 +30,9 @@ function Post({ post, asset, link, standalone }) {
   </article>;
 }
 
-function PostPreview({ post, asset, link }) {
-  const image = firstPostImage(post);
+function PostPreview({ post, link }) {
   return <article className="blog-preview">
     <h2><a href={link(`blog/${post.slug}/`)}>{post.title}</a></h2>
-    {image && <a href={link(`blog/${post.slug}/`)} aria-label={`Read ${post.title}`}><img src={image.asset ? asset(image.asset) : image.src} alt={image.alt} loading="lazy" /></a>}
   </article>;
 }
 
