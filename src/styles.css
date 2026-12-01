@@ -266,3 +266,17 @@ footer { flex-wrap: wrap; }
 .blog-editor-notes h2 { font-size: 25px; font-weight: 400; margin-bottom: 14px; }
 .blog-editor-notes a { display: inline-block; margin-bottom: 20px; }
 @media(max-width:650px) { .blog { margin-top: 10px; } .blog-post { padding: 22px 18px; } .blog-post h2 { font-size: 25px; } .post-body { font-size: 18px; } }
+
+.x-share { border-top: 1px solid var(--border); margin-top: 24px; padding-top: 18px; }
+.x-share summary { color: var(--muted); cursor: pointer; font-size: 15px; width: fit-content; }
+.x-share summary:hover { color: var(--text); }
+.x-share summary:focus-visible { outline: 2px solid var(--muted); outline-offset: 5px; }
+.x-share-panel { padding-top: 16px; }
+.x-share textarea { display: block; box-sizing: border-box; width: 100%; resize: vertical; padding: 14px; font: 17px/1.5 'Newsreader', Georgia, serif; color: var(--text); background: var(--page); border: 1px solid var(--border); border-radius: 7px; }
+.x-share-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 12px; font-size: 15px; }
+.x-share-actions > span { margin-right: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+.x-share-actions button { padding: 8px 13px; background: var(--text); color: var(--page); border: 0; border-radius: 6px; cursor: pointer; }
+.x-share-actions button:disabled { opacity: .45; cursor: not-allowed; }
+.x-share-actions a { text-decoration: underline; text-underline-offset: 4px; }
+.x-share-actions .x-share-over { color: #d65353; }
+.x-share-note, .x-share [role='status'] { margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--muted); }
