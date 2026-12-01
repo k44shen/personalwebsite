@@ -280,3 +280,5 @@ footer { flex-wrap: wrap; }
 .x-share-actions a { text-decoration: underline; text-underline-offset: 4px; }
 .x-share-actions .x-share-over { color: #d65353; }
 .x-share-note, .x-share [role='status'] { margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+
+img.post-avatar { object-fit: cover; }
