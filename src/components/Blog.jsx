@@ -1,5 +1,4 @@
 import React from 'react';
-import XShare from './XShare.jsx';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import publishedPosts from '../data/blogPosts.json';
@@ -26,7 +25,6 @@ function Post({ post, asset, link, standalone }) {
     }}>{post.body}</Markdown></div>
     {post.video && <figure className="post-media"><video controls playsInline preload="metadata" poster={asset(`projects/${post.poster}`)} aria-label={post.title}><source src={asset(`videos/${post.video}`)} type="video/mp4" /></video><figcaption>{post.caption}</figcaption></figure>}
     {post.projectSlug && <a className="post-project" href={link(`projects/${post.projectSlug}/`)}>{post.projectName}</a>}
-    <XShare post={post} />
   </article>;
 }
 
