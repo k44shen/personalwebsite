@@ -16,7 +16,7 @@ export const blogPosts = [
 function Post({ post, asset, link, standalone }) {
   const date = new Date(post.date.length === 10 ? `${post.date}T12:00:00` : post.date);
   return <article className="blog-post" id={post.slug}>
-    <header className="post-author"><img className="post-avatar" src={asset('profile/kevin-linkedin.jpg')} alt="Kevin Shen" width="42" height="42" /><div><strong>Kevin Shen</strong><time dateTime={post.date}>{date.toLocaleDateString('en-CA', { month: 'long', day: 'numeric', year: 'numeric' })}</time></div><a className="post-permalink" href={link(`blog/${post.slug}/`)} aria-label={`Permalink to ${post.title}`}>#</a></header>
+    <header className="post-author"><img className="post-avatar" src={asset('profile/kevin-linkedin.jpg')} alt="Kevin Shen" width="42" height="42" /><div><strong>Kevin Shen</strong><time dateTime={post.date}>{date.toLocaleDateString('en-CA', { month: 'long', day: 'numeric', year: 'numeric' })}</time></div></header>
     <h2>{standalone ? post.title : <a href={link(`blog/${post.slug}/`)}>{post.title}</a>}</h2>
     <div className="post-body"><Markdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw, rehypeSanitize]} components={{
       p: ({ children }) => <div className="post-paragraph">{children}</div>,
